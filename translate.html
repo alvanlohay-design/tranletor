@@ -1,0 +1,878 @@
+
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiswahili Story Studio</title>
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #100b2e, #21145b, #102d61);
+            color: white;
+            padding: 35px 20px;
+        }
+
+
+        .background-glow {
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.25;
+            pointer-events: none;
+        }
+
+
+        .glow-one {
+            background: #b34cff;
+            top: -100px;
+            left: -100px;
+        }
+
+
+        .glow-two {
+            background: #00c8ff;
+            bottom: -100px;
+            right: -100px;
+        }
+
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 15px;
+        }
+
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 21px;
+            font-weight: 900;
+        }
+
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #a855f7, #4f46e5);
+            border-radius: 15px;
+            font-size: 25px;
+            box-shadow: 0 8px 25px #8b5cf655;
+        }
+
+
+        .top-badge {
+            padding: 9px 16px;
+            border: 1px solid #ffffff25;
+            border-radius: 30px;
+            background: #ffffff10;
+            font-size: 12px;
+            font-weight: 800;
+            color: #d8caff;
+        }
+
+
+        .hero {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+
+        .hero-label {
+            display: inline-block;
+            padding: 8px 17px;
+            background: #a855f722;
+            color: #d9b8ff;
+            border: 1px solid #a855f755;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 6vw, 65px);
+            line-height: 1.15;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #ffffff, #d8b4fe, #93c5fd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+
+        .hero p {
+            color: #c5c4e5;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 620px;
+            margin: auto;
+        }
+
+
+        .main-card {
+            background: #ffffff;
+            color: #242044;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px #00000055;
+        }
+
+
+        .story-banner {
+            padding: 35px;
+            background: linear-gradient(120deg, #6d28d9, #4338ca, #2563eb);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+
+        .story-banner::after {
+            content: "📖";
+            position: absolute;
+            right: 35px;
+            top: 10px;
+            font-size: 115px;
+            opacity: 0.12;
+            transform: rotate(12deg);
+        }
+
+
+        .story-category {
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #ddd6fe;
+            margin-bottom: 12px;
+        }
+
+
+        .story-banner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(25px, 4vw, 37px);
+            max-width: 700px;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+
+        .story-banner p {
+            color: #e0e7ff;
+            font-size: 14px;
+        }
+
+
+        .story-content {
+            padding: 35px;
+        }
+
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 17px;
+            gap: 10px;
+        }
+
+
+        .section-heading h3 {
+            font-size: 17px;
+            font-weight: 900;
+        }
+
+
+        .character-count {
+            font-size: 12px;
+            color: #7c78a0;
+            font-weight: 800;
+        }
+
+
+        textarea {
+            width: 100%;
+            min-height: 310px;
+            resize: vertical;
+            border: 2px solid #e9e7f5;
+            background: #faf9ff;
+            border-radius: 17px;
+            padding: 23px;
+            color: #343052;
+            font-family: 'Nunito', sans-serif;
+            font-size: 15px;
+            line-height: 2;
+            outline: none;
+            transition: 0.3s;
+        }
+
+
+        textarea:focus {
+            border-color: #8b5cf6;
+            background: white;
+            box-shadow: 0 0 0 5px #8b5cf61c;
+        }
+
+
+        .settings-heading {
+            margin-top: 30px;
+            margin-bottom: 18px;
+            font-size: 17px;
+            font-weight: 900;
+        }
+
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+
+        .setting-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 900;
+            color: #4b466b;
+            margin-bottom: 9px;
+        }
+
+
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e9e7f5;
+            border-radius: 12px;
+            background: #faf9ff;
+            color: #302b50;
+            font-family: 'Nunito', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            outline: none;
+            cursor: pointer;
+        }
+
+
+        select:focus {
+            border-color: #8b5cf6;
+        }
+
+
+        .speed-section {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 16px;
+            background: #f6f3ff;
+        }
+
+
+        .speed-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 13px;
+            font-size: 13px;
+            font-weight: 900;
+            color: #49416d;
+        }
+
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: #7c3aed;
+            cursor: pointer;
+        }
+
+
+        .speed-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #85809f;
+        }
+
+
+        .controls {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+
+        .control-button {
+            border: none;
+            border-radius: 13px;
+            padding: 15px 10px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 13px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+
+        .control-button:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.08);
+            box-shadow: 0 8px 18px #00000020;
+        }
+
+
+        .read-button {
+            background: linear-gradient(120deg, #7c3aed, #4f46e5);
+            color: white;
+        }
+
+
+        .pause-button {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+
+        .resume-button {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+
+        .stop-button {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+
+        .status-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 22px;
+            padding: 16px;
+            background: #f6f3ff;
+            border-radius: 13px;
+            color: #625b84;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #8b5cf6;
+            flex-shrink: 0;
+        }
+
+
+        .footer {
+            text-align: center;
+            padding: 30px 10px 5px;
+            color: #aaa8d0;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+
+        .footer span {
+            color: #d8b4fe;
+            font-weight: 900;
+        }
+
+
+        @media (max-width: 650px) {
+            body {
+                padding: 20px 12px;
+            }
+
+
+            .topbar {
+                margin-bottom: 28px;
+            }
+
+
+            .logo {
+                font-size: 16px;
+            }
+
+
+            .top-badge {
+                font-size: 10px;
+                padding: 8px 10px;
+            }
+
+
+            .story-banner {
+                padding: 27px 22px;
+            }
+
+
+            .story-banner::after {
+                font-size: 75px;
+                right: 12px;
+            }
+
+
+            .story-content {
+                padding: 23px 17px;
+            }
+
+
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .controls {
+                grid-template-columns: 1fr 1fr;
+            }
+
+
+            .read-button {
+                grid-column: span 2;
+            }
+
+
+            textarea {
+                min-height: 350px;
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+
+    <div class="container">
+
+
+        <header class="topbar">
+
+
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <span>Story Studio</span>
+            </div>
+
+
+            <div class="top-badge">✨ YOUR PERSONAL READING SPACE</div>
+
+
+        </header>
+
+
+        <section class="hero">
+
+
+            <div class="hero-label">READ • LISTEN • ENJOY</div>
+
+
+            <h1>Stories Come Alive!</h1>
+
+
+            <p>
+                Karibu kwenye ulimwengu wa hadithi!
+                Andika, sikiliza na furahia hadithi zako
+                kwa sauti unayoipenda.
+            </p>
+
+
+        </section>
+
+
+        <main class="main-card">
+
+
+            <div class="story-banner">
+
+
+                <div class="story-category">Kusoma na Kutafsiri</div>
+
+
+                <h2>Andika Hadithi yako</h2>
+
+
+                <p>Somo la kujifunza kusoma</p>
+
+
+            </div>
+
+
+            <div class="story-content">
+
+
+                <div class="section-heading">
+
+
+                    <h3>📖 Hadithi Yako</h3>
+
+
+                    <span class="character-count" id="characterCount">0 characters</span>
+
+
+                </div>
+
+
+                <textarea id="textInput"></textarea>
+
+
+                <h3 class="settings-heading">🎙️ Customize Your Reading Experience</h3>
+
+
+                <div class="settings-grid">
+
+
+                    <div class="setting-group">
+
+
+                        <label for="languageSelect">🌍 Choose Reading Language</label>
+
+
+                        <select id="languageSelect">
+                            <option value="sw">Kiswahili</option>
+                            <option value="en">English</option>
+                        </select>
+
+
+                    </div>
+
+
+                    <div class="setting-group">
+
+
+                        <label for="voiceSelect">🗣️ Who Is Speaking?</label>
+
+
+                        <select id="voiceSelect">
+                            <option value="">Loading available voices...</option>
+                        </select>
+
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="speed-section">
+
+
+                    <div class="speed-top">
+
+
+                        <span>⚡ Reading Speed</span>
+
+
+                        <span id="speedValue">1.0x</span>
+
+
+                    </div>
+
+
+                    <input type="range" id="speedRange" min="0.5" max="2" step="0.1" value="1">
+
+
+                    <div class="speed-labels">
+                        <span>Slow</span>
+                        <span>Normal</span>
+                        <span>Fast</span>
+                    </div>
+
+
+                </div>
+
+
+                <div class="controls">
+
+
+                    <button class="control-button read-button" id="readButton">
+                        ▶ Read Aloud
+                    </button>
+
+
+                    <button class="control-button pause-button" id="pauseButton">
+                        ⏸ Pause
+                    </button>
+
+
+                    <button class="control-button resume-button" id="resumeButton">
+                        ▶ Resume
+                    </button>
+
+
+                    <button class="control-button stop-button" id="stopButton">
+                        ■ Stop
+                    </button>
+
+
+                </div>
+
+
+                <div class="status-box">
+
+
+                    <div class="status-dot" id="statusDot"></div>
+
+
+                    <span id="status">Ready for a wonderful reading experience!</span>
+
+
+                </div>
+
+
+            </div>
+
+
+        </main>
+
+
+        <footer class="footer">
+            <p>Made for curious minds and wonderful storytellers.</p>
+            <p><span>Story Studio</span> Every story deserves a voice.</p>
+        </footer>
+
+
+    </div>
+
+
+    <script>
+
+
+
+
+let textInput = document.querySelector("#textInput");
+let languageSelect = document.querySelector("#languageSelect");
+let voiceSelect = document.querySelector("#voiceSelect");
+let readButton = document.querySelector("#readButton");
+let pauseButton = document.querySelector("#pauseButton");
+let resumeButton = document.querySelector("#resumeButton");
+let stopButton = document.querySelector("#stopButton");
+let status = document.querySelector("#status");
+let statusDot = document.querySelector("#statusDot");
+let speedRange = document.querySelector("#speedRange");
+let speedValue = document.querySelector("#speedValue");
+let characterCount = document.querySelector("#characterCount");
+
+
+let availableVoices = [];
+let currentSpeech = null;
+
+
+function updateCharacterCount() {
+    characterCount.textContent = textInput.value.length + " characters";
+}
+
+
+textInput.addEventListener("input", updateCharacterCount);
+
+
+updateCharacterCount();
+
+
+function updateStatus(message, color) {
+    status.textContent = message;
+    statusDot.style.backgroundColor = color;
+}
+
+
+function loadVoices() {
+    availableVoices = speechSynthesis.getVoices();
+    updateVoiceList();
+}
+
+
+function updateVoiceList() {
+    let selectedLanguage = languageSelect.value;
+
+
+    voiceSelect.innerHTML = "";
+
+
+    let matchingVoices = availableVoices.filter(function(voice) {
+        return voice.lang.toLowerCase().startsWith(selectedLanguage.toLowerCase());
+    });
+
+
+    if (matchingVoices.length === 0) {
+        let option = document.createElement("option");
+        option.value = "";
+        option.textContent = "No matching voice found on this device";
+        voiceSelect.appendChild(option);
+
+
+        updateStatus("No voice found for this language on your device.", "#f59e0b");
+        return;
+    }
+
+
+    matchingVoices.forEach(function(voice, index) {
+        let option = document.createElement("option");
+        option.value = index;
+        option.textContent = voice.name + " (" + voice.lang + ")";
+        voiceSelect.appendChild(option);
+    });
+
+
+    updateStatus(matchingVoices.length + " voice option(s) available.", "#16a34a");
+}
+
+
+loadVoices();
+
+
+speechSynthesis.addEventListener("voiceschanged", loadVoices);
+
+
+languageSelect.addEventListener("change", function() {
+    speechSynthesis.cancel();
+    currentSpeech = null;
+    updateVoiceList();
+});
+
+
+speedRange.addEventListener("input", function() {
+    speedValue.textContent = Number(speedRange.value).toFixed(1) + "x";
+});
+
+
+readButton.addEventListener("click", function() {
+    let text = textInput.value.trim();
+
+
+    if (text === "") {
+        updateStatus("Please write something to read first.", "#ef4444");
+        return;
+    }
+
+
+    if (!("speechSynthesis" in window)) {
+        updateStatus("Your browser does not support speech reading.", "#ef4444");
+        return;
+    }
+
+
+    speechSynthesis.cancel();
+
+
+    let speech = new SpeechSynthesisUtterance(text);
+
+
+    let matchingVoices = availableVoices.filter(function(voice) {
+        return voice.lang.toLowerCase().startsWith(languageSelect.value.toLowerCase());
+    });
+
+
+    let selectedIndex = voiceSelect.value;
+
+
+    if (selectedIndex !== "" && matchingVoices[selectedIndex]) {
+        speech.voice = matchingVoices[selectedIndex];
+        speech.lang = matchingVoices[selectedIndex].lang;
+    } else {
+        speech.lang = languageSelect.value === "sw" ? "sw-TZ" : "en-GB";
+    }
+
+
+    speech.rate = Number(speedRange.value);
+    speech.pitch = 1;
+    speech.volume = 1;
+
+
+    speech.onstart = function() {
+        updateStatus("Your story is being read aloud. Enjoy listening!", "#16a34a");
+    };
+
+
+    speech.onend = function() {
+        updateStatus("Wonderful! You have finished listening to the story.", "#16a34a");
+        currentSpeech = null;
+    };
+
+
+    speech.onerror = function(event) {
+        updateStatus("Reading error: " + event.error, "#ef4444");
+        currentSpeech = null;
+    };
+
+
+    currentSpeech = speech;
+    speechSynthesis.speak(speech);
+});
+
+
+pauseButton.addEventListener("click", function() {
+    if (speechSynthesis.speaking && !speechSynthesis.paused) {
+        speechSynthesis.pause();
+        updateStatus("Your story is paused.", "#f59e0b");
+    }
+});
+
+
+resumeButton.addEventListener("click", function() {
+    if (speechSynthesis.paused) {
+        speechSynthesis.resume();
+        updateStatus("Your story is continuing. Enjoy!", "#16a34a");
+    }
+});
+
+
+stopButton.addEventListener("click", function() {
+    speechSynthesis.cancel();
+    currentSpeech = null;
+    updateStatus("Reading has stopped. You can start again whenever you like.", "#ef4444");
+});
+
+
+    </script>
+
+
+</body>
+</html>
+
+
+
+

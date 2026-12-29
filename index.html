@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#11152d">
+    <title>WorldVoice | Language Translator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    background: #0c1023;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+
+button, select, textarea, input {
+    font: inherit;
+}
+
+
+button {
+    cursor: pointer;
+}
+
+
+.background-glow {
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.16;
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+.glow-one {
+    background: #7654ff;
+    top: -180px;
+    left: -130px;
+}
+
+
+.glow-two {
+    background: #00b9d8;
+    right: -180px;
+    top: 450px;
+}
+
+
+.topbar {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 28px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: white;
+}
+
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #916aff, #4a42df);
+    font-size: 25px;
+    font-weight: 800;
+    box-shadow: 0 5px 25px rgba(112, 83, 255, 0.35);
+}
+
+
+.brand h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 21px;
+    letter-spacing: -0.8px;
+}
+
+
+.brand span {
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: #939bb9;
+    font-weight: 700;
+}
+
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #a9b1ca;
+    font-size: 12px;
+}
+
+
+.online-indicator {
+    width: 8px;
+    height: 8px;
+    background: #42dfa5;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #42dfa5;
+}
+
+
+.main-container {
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+    padding: 40px 25px 70px;
+}
+
+
+.hero {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 1px solid rgba(151, 128, 255, 0.3);
+    border-radius: 30px;
+    color: #c1b5ff;
+    background: rgba(117, 88, 255, 0.1);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    margin-bottom: 22px;
+}
+
+
+.hero-badge span {
+    color: #b7a4ff;
+    font-size: 15px;
+}
+
+
+.hero h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(35px, 6vw, 59px);
+    letter-spacing: -2.7px;
+    line-height: 1.15;
+    font-weight: 800;
+}
+
+
+.hero h2 span {
+    background: linear-gradient(100deg, #a88bff, #59d6f5);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+
+.hero p {
+    max-width: 570px;
+    margin: 18px auto 0;
+    color: #9da7c5;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+
+.translator-card {
+    background: rgba(24, 30, 58, 0.88);
+    border: 1px solid rgba(157, 169, 220, 0.13);
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 25px 90px rgba(0, 0, 0, 0.23);
+    backdrop-filter: blur(20px);
+}
+
+
+.translator-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+
+.translator-heading h3,
+.section-heading h3,
+.history-heading h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+
+.translator-heading p,
+.section-heading p {
+    color: #929bb8;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+
+.secure-label {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #9f90ff;
+    background: rgba(126, 103, 255, 0.12);
+    border: 1px solid rgba(153, 131, 255, 0.2);
+    padding: 9px 12px;
+    border-radius: 20px;
+}
+
+
+.secure-label span {
+    margin-right: 4px;
+}
+
+
+.language-bar {
+    display: grid;
+    grid-template-columns: 1fr 52px 1fr;
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+
+.language-box {
+    background: #111731;
+    border: 1px solid #2a345b;
+    padding: 12px 15px;
+    border-radius: 13px;
+}
+
+
+.language-box label,
+.voice-select-group label {
+    display: block;
+    font-size: 9px;
+    font-weight: 800;
+    color: #8f9abc;
+    letter-spacing: 1.2px;
+    margin-bottom: 8px;
+}
+
+
+.language-box select,
+.voice-select-group select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+
+select option {
+    color: #17203d;
+    background: white;
+}
+
+
+.swap-button {
+    height: 48px;
+    width: 48px;
+    border: 1px solid rgba(153, 133, 255, 0.3);
+    background: rgba(132, 104, 255, 0.12);
+    color: #b9aaff;
+    border-radius: 14px;
+    font-size: 25px;
+    transition: 0.25s;
+}
+
+
+.swap-button:hover {
+    background: #7256ed;
+    color: white;
+    transform: rotate(180deg);
+}
+
+
+.translation-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+
+.text-panel {
+    min-width: 0;
+    min-height: 265px;
+    background: #10162d;
+    border: 1px solid #293354;
+    border-radius: 17px;
+    padding: 17px;
+    display: flex;
+    flex-direction: column;
+    transition: border 0.25s;
+}
+
+
+.text-panel:focus-within {
+    border-color: #8872ff;
+}
+
+
+.panel-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.panel-label {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: #a5afcc;
+}
+
+
+.character-count,
+.translated-tag {
+    font-size: 10px;
+    color: #7783a5;
+}
+
+
+.translated-tag {
+    color: #9e8dff;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+
+textarea {
+    width: 100%;
+    flex: 1;
+    min-height: 165px;
+    resize: vertical;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #f2f3ff;
+    font-size: 15px;
+    line-height: 1.8;
+    padding: 20px 0;
+}
+
+
+textarea::placeholder {
+    color: #697493;
+}
+
+
+.translated-text {
+    flex: 1;
+    min-height: 165px;
+    padding: 20px 0;
+    color: #f4f2ff;
+    font-size: 15px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+.placeholder-text {
+    color: #697493;
+}
+
+
+.panel-actions {
+    border-top: 1px solid #252e4b;
+    padding-top: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+
+.left-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+.icon-button {
+    border: none;
+    background: transparent;
+    color: #9ca8c7;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: 0.2s;
+}
+
+
+.icon-button:hover {
+    color: white;
+}
+
+
+.microphone-button {
+    color: #a996ff;
+}
+
+
+.microphone-button.recording {
+    color: #ff777e;
+}
+
+
+.input-hint {
+    font-size: 9px;
+    color: #7885a7;
+    text-align: right;
+}
+
+
+.translate-button {
+    margin-top: 20px;
+    width: 100%;
+    border: none;
+    border-radius: 14px;
+    min-height: 55px;
+    color: white;
+    background: linear-gradient(100deg, #8060f5, #5d59e9 55%, #398de9);
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 9px 30px rgba(102, 91, 241, 0.25);
+    transition: 0.25s;
+}
+
+
+.translate-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 13px 35px rgba(102, 91, 241, 0.4);
+}
+
+
+.translate-button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+}
+
+
+.button-arrow {
+    font-size: 19px;
+    margin-left: 5px;
+}
+
+
+.listening-indicator {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    color: #ff9ba0;
+    font-size: 12px;
+    margin-top: 16px;
+}
+
+
+.listening-indicator.active {
+    display: flex;
+}
+
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff6875;
+    box-shadow: 0 0 12px #ff6875;
+    animation: pulse 1s infinite;
+}
+
+
+@keyframes pulse {
+    50% {
+        opacity: 0.3;
+        transform: scale(1.5);
+    }
+}
+
+
+.voice-section,
+.history-section {
+    margin-top: 35px;
+    padding: 27px;
+    border-radius: 21px;
+    border: 1px solid rgba(157, 169, 220, 0.13);
+    background: rgba(24, 30, 58, 0.7);
+}
+
+
+.section-heading,
+.history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.section-eyebrow {
+    display: block;
+    color: #9c8cff;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+
+.sound-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    background: rgba(135, 106, 255, 0.15);
+    border-radius: 14px;
+    color: #b4a2ff;
+    font-size: 26px;
+}
+
+
+.voice-controls {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr auto;
+    align-items: end;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+
+.voice-select-group select {
+    padding: 12px;
+    background: #111731;
+    border: 1px solid #303a60;
+    border-radius: 10px;
+}
+
+
+.speed-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #939fbe;
+    font-size: 10px;
+}
+
+
+.speed-control input {
+    flex: 1;
+    min-width: 60px;
+    accent-color: #9279ff;
+    cursor: pointer;
+}
+
+
+.playback-buttons {
+    display: flex;
+    gap: 7px;
+}
+
+
+.play-button,
+.secondary-button {
+    min-height: 41px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+.play-button {
+    padding: 0 15px;
+    background: #7658ec;
+    white-space: nowrap;
+}
+
+
+.play-button span {
+    margin-right: 5px;
+}
+
+
+.secondary-button {
+    width: 41px;
+    background: #293253;
+    color: #c3c9df;
+    font-size: 15px;
+}
+
+
+.play-button:hover,
+.secondary-button:hover {
+    filter: brightness(1.2);
+}
+
+
+.history-heading {
+    margin-bottom: 20px;
+}
+
+
+.clear-history {
+    border: none;
+    background: transparent;
+    color: #a99aff;
+    font-size: 11px;
+}
+
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+.empty-history {
+    text-align: center;
+    padding: 24px 10px;
+    color: #7581a2;
+}
+
+
+.empty-history span {
+    font-size: 26px;
+}
+
+
+.empty-history p {
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+
+.history-item {
+    background: #111731;
+    border: 1px solid #293354;
+    padding: 15px;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 15px;
+    align-items: center;
+}
+
+
+.history-item p {
+    color: #c2c9df;
+    font-size: 11px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+
+.history-item small {
+    display: block;
+    color: #9a8aff;
+    font-size: 9px;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+
+.history-item button {
+    border: none;
+    background: #292c58;
+    color: #c5baff;
+    padding: 9px 11px;
+    border-radius: 8px;
+    font-size: 10px;
+}
+
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 35px;
+}
+
+
+.feature-card {
+    padding: 23px;
+    border: 1px solid rgba(157, 169, 220, 0.12);
+    background: rgba(24, 30, 58, 0.55);
+    border-radius: 17px;
+}
+
+
+.feature-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+
+.feature-icon.purple {
+    background: rgba(145, 112, 255, 0.16);
+    color: #b7a2ff;
+}
+
+
+.feature-icon.blue {
+    background: rgba(59, 183, 241, 0.15);
+}
+
+
+.feature-icon.pink {
+    background: rgba(255, 104, 169, 0.14);
+}
+
+
+.feature-card h4 {
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+
+.feature-card p {
+    color: #8e9ab9;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+footer {
+    text-align: center;
+    padding: 25px 15px 40px;
+    color: #7884a4;
+}
+
+
+.footer-brand {
+    color: #c6baff;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+
+.footer-brand span {
+    color: #9278ff;
+}
+
+
+footer p {
+    margin-top: 8px;
+    font-size: 11px;
+}
+
+
+.footer-note {
+    display: block;
+    margin-top: 13px;
+    font-size: 9px;
+    color: #596584;
+}
+
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%, 100px);
+    background: #f2f0ff;
+    color: #242344;
+    padding: 13px 20px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: 0.3s;
+    z-index: 10;
+    max-width: calc(100% - 30px);
+    text-align: center;
+}
+
+
+.toast.show {
+    transform: translate(-50%, 0);
+    opacity: 1;
+}
+
+
+@media (max-width: 760px) {
+    .main-container {
+        padding: 25px 15px 50px;
+    }
+
+
+    .topbar {
+        padding: 20px 17px;
+    }
+
+
+    .header-right {
+        font-size: 10px;
+    }
+
+
+    .translator-card {
+        padding: 19px;
+    }
+
+
+    .translation-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .text-panel {
+        min-height: 230px;
+    }
+
+
+    .voice-controls {
+        grid-template-columns: 1fr 1fr;
+    }
+
+
+    .playback-buttons {
+        grid-column: 1 / -1;
+    }
+
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+
+    .feature-card {
+        padding: 19px;
+    }
+}
+
+
+@media (max-width: 480px) {
+    .brand h1 {
+        font-size: 17px;
+    }
+
+
+    .brand-icon {
+        width: 37px;
+        height: 37px;
+    }
+
+
+    .header-right {
+        font-size: 9px;
+    }
+
+
+    .hero h2 {
+        letter-spacing: -1.5px;
+    }
+
+
+    .translator-heading h3,
+    .section-heading h3,
+    .history-heading h3 {
+        font-size: 16px;
+    }
+
+
+    .secure-label {
+        font-size: 8px;
+        padding: 8px;
+    }
+
+
+    .language-bar {
+        grid-template-columns: 1fr 38px 1fr;
+        gap: 6px;
+    }
+
+
+    .language-box {
+        padding: 10px;
+    }
+
+
+    .language-box select {
+        font-size: 12px;
+    }
+
+
+    .swap-button {
+        width: 38px;
+        height: 43px;
+        font-size: 21px;
+    }
+
+
+    .voice-section,
+    .history-section {
+        padding: 19px;
+    }
+
+
+    .voice-controls {
+        grid-template-columns: 1fr;
+    }
+
+
+    .playback-buttons {
+        grid-column: auto;
+    }
+
+
+    .history-item {
+        grid-template-columns: 1fr;
+    }
+
+
+    .history-item button {
+        justify-self: start;
+    }
+
+
+    .panel-actions {
+        flex-wrap: wrap;
+    }
+}
+    </style>
+</head>
+<body>
+
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+
+    <header class="topbar">
+        <a href="#" class="brand">
+            <div class="brand-icon">W</div>
+            <div>
+                <h1>WorldVoice</h1>
+                <span>LANGUAGE WITHOUT BORDERS</span>
+            </div>
+        </a>
+         
+
+        <div class="header-right">
+            <span class="online-indicator"></span>
+            <span>Translator online</span>
+        </div>
+    </header>
+
+
+    <main class="main-container">
+
+
+        <section class="hero">
+            <div class="hero-badge">
+                <span>✦</span> YOUR WORLD, YOUR LANGUAGES
+            </div>
+
+
+            <h2>Every language has a <span>voice.</span></h2>
+
+
+            <p>
+                Translate words, share ideas and communicate with the world.
+                Type it, speak it, and listen to it.
+            </p>
+        </section>
+
+
+        <section class="translator-card">
+
+
+            <div class="translator-heading">
+                <div>
+                    <h3>Language Translator</h3>
+                    <p>Translate naturally between languages</p>
+                </div>
+
+
+                <div class="secure-label">
+                    <span>✦</span> WORLDWIDE
+                </div>
+            </div>
+
+
+            <div class="language-bar">
+
+
+                <div class="language-box">
+                    <label for="sourceLanguage">TRANSLATE FROM</label>
+                    <select id="sourceLanguage">
+                        <option value="en" data-speech="en-US">English</option>
+                        <option value="sw" data-speech="sw-TZ">Kiswahili</option>
+                        <option value="fr" data-speech="fr-FR">French</option>
+                        <option value="es" data-speech="es-ES">Spanish</option>
+                        <option value="de" data-speech="de-DE">German</option>
+                        <option value="ar" data-speech="ar-SA">Arabic</option>
+                        <option value="pt" data-speech="pt-PT">Portuguese</option>
+                        <option value="it" data-speech="it-IT">Italian</option>
+                        <option value="zh-CN" data-speech="zh-CN">Chinese</option>
+                        <option value="ja" data-speech="ja-JP">Japanese</option>
+                        <option value="ko" data-speech="ko-KR">Korean</option>
+                        <option value="hi" data-speech="hi-IN">Hindi</option>
+                        <option value="ru" data-speech="ru-RU">Russian</option>
+                        <option value="tr" data-speech="tr-TR">Turkish</option>
+                        <option value="nl" data-speech="nl-NL">Dutch</option>
+                        <option value="pl" data-speech="pl-PL">Polish</option>
+                        <option value="el" data-speech="el-GR">Greek</option>
+                        <option value="he" data-speech="he-IL">Hebrew</option>
+                        <option value="th" data-speech="th-TH">Thai</option>
+                        <option value="vi" data-speech="vi-VN">Vietnamese</option>
+                        <option value="id" data-speech="id-ID">Indonesian</option>
+                        <option value="uk" data-speech="uk-UA">Ukrainian</option>
+                        <option value="ro" data-speech="ro-RO">Romanian</option>
+                        <option value="sv" data-speech="sv-SE">Swedish</option>
+                        <option value="da" data-speech="da-DK">Danish</option>
+                        <option value="no" data-speech="nb-NO">Norwegian</option>
+                        <option value="cs" data-speech="cs-CZ">Czech</option>
+                        <option value="hu" data-speech="hu-HU">Hungarian</option>
+                    </select>
+                </div>
+
+
+                <button class="swap-button" id="swapLanguages" title="Swap languages">
+                    ⇄
+                </button>
+
+
+                <div class="language-box">
+                    <label for="targetLanguage">TRANSLATE TO</label>
+                    <select id="targetLanguage">
+                        <option value="sw" data-speech="sw-TZ">Kiswahili</option>
+                        <option value="en" data-speech="en-US">English</option>
+                        <option value="fr" data-speech="fr-FR">French</option>
+                        <option value="es" data-speech="es-ES">Spanish</option>
+                        <option value="de" data-speech="de-DE">German</option>
+                        <option value="ar" data-speech="ar-SA">Arabic</option>
+                        <option value="pt" data-speech="pt-PT">Portuguese</option>
+                        <option value="it" data-speech="it-IT">Italian</option>
+                        <option value="zh-CN" data-speech="zh-CN">Chinese</option>
+                        <option value="ja" data-speech="ja-JP">Japanese</option>
+                        <option value="ko" data-speech="ko-KR">Korean</option>
+                        <option value="hi" data-speech="hi-IN">Hindi</option>
+                        <option value="ru" data-speech="ru-RU">Russian</option>
+                        <option value="tr" data-speech="tr-TR">Turkish</option>
+                        <option value="nl" data-speech="nl-NL">Dutch</option>
+                        <option value="pl" data-speech="pl-PL">Polish</option>
+                        <option value="el" data-speech="el-GR">Greek</option>
+                        <option value="he" data-speech="he-IL">Hebrew</option>
+                        <option value="th" data-speech="th-TH">Thai</option>
+                        <option value="vi" data-speech="vi-VN">Vietnamese</option>
+                        <option value="id" data-speech="id-ID">Indonesian</option>
+                        <option value="uk" data-speech="uk-UA">Ukrainian</option>
+                        <option value="ro" data-speech="ro-RO">Romanian</option>
+                        <option value="sv" data-speech="sv-SE">Swedish</option>
+                        <option value="da" data-speech="da-DK">Danish</option>
+                        <option value="no" data-speech="nb-NO">Norwegian</option>
+                        <option value="cs" data-speech="cs-CZ">Czech</option>
+                        <option value="hu" data-speech="hu-HU">Hungarian</option>
+                    </select>
+                </div>
+
+
+            </div>
+
+
+            <div class="translation-grid">
+
+
+                <div class="text-panel">
+                    <div class="panel-top">
+                        <span class="panel-label">YOUR TEXT</span>
+                        <span class="character-count" id="characterCount">0 / 5000</span>
+                    </div>
+
+
+                    <textarea
+                        id="sourceText"
+                        maxlength="5000"
+                        placeholder="Type something here, or use the microphone to speak..."
+                    ></textarea>
+
+
+                    <div class="panel-actions">
+                        <div class="left-actions">
+                            <button class="icon-button microphone-button" id="startListening" title="Speak">
+                                <span>🎙</span>
+                                <span>Speak</span>
+                            </button>
+
+
+                            <button class="icon-button" id="clearText" title="Clear text">
+                                <span>⌫</span>
+                                <span>Clear</span>
+                            </button>
+                        </div>
+
+
+                        <span class="input-hint" id="microphoneStatus">Ready to listen</span>
+                    </div>
+                </div>
+
+
+                <div class="text-panel result-panel">
+                    <div class="panel-top">
+                        <span class="panel-label">TRANSLATION</span>
+                        <span class="translated-tag">WORLDVOICE</span>
+                    </div>
+
+
+                    <div id="translatedText" class="translated-text">
+                        <span class="placeholder-text">
+                            Your translation will appear here...
+                        </span>
+                    </div>
+
+
+                    <div class="panel-actions">
+                        <div class="left-actions">
+                            <button class="icon-button" id="copyTranslation" title="Copy translation">
+                                <span>▣</span>
+                                <span>Copy</span>
+                            </button>
+
+
+                            <button class="icon-button" id="downloadTranslation" title="Download translation">
+                                <span>↓</span>
+                                <span>Save</span>
+                            </button>
+                        </div>
+
+
+                        <span class="input-hint" id="translationStatus">Waiting for translation</span>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+            <button class="translate-button" id="translateButton">
+                <span>✦</span>
+                <span>Translate Now</span>
+                <span class="button-arrow">→</span>
+            </button>
+
+            <br>
+            <br>
+
+            <button class="translate-button" id="translateButton">
+                <span>✦</span>
+                <span><a href="translate.html" style="text-decoration: none; color: white;">Translate Story</a></span>
+                <span class="button-arrow">→</span>
+            </button>
+
+            <div class="listening-indicator" id="listeningIndicator">
+                <span class="pulse-dot"></span>
+                Listening... Speak now
+            </div>
+
+
+        </section>
+
+
+        <section class="voice-section">
+
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">MAKE IT SPEAK</span>
+                    <h3>Listen to your translation</h3>
+                    <p>Choose a voice and hear your translated words.</p>
+                </div>
+
+
+                <div class="sound-icon">♫</div>
+            </div>
+
+
+            <div class="voice-controls">
+
+
+                <div class="voice-select-group">
+                    <label for="voiceSelect">AVAILABLE SPEAKER</label>
+                    <select id="voiceSelect">
+                        <option value="">Default device voice</option>
+                    </select>
+                </div>
+
+
+                <div class="voice-select-group speed-group">
+                    <label for="speechSpeed">SPEAKING SPEED</label>
+                    <div class="speed-control">
+                        <span>Slow</span>
+                        <input type="range" id="speechSpeed" min="0.6" max="1.5" value="1" step="0.1">
+                        <span>Fast</span>
+                    </div>
+                </div>
+
+
+                <div class="playback-buttons">
+                    <button class="play-button" id="playTranslation">
+                        <span>▶</span> Listen
+                    </button>
+
+
+                    <button class="secondary-button" id="pauseSpeech">
+                        Ⅱ
+                    </button>
+
+
+                    <button class="secondary-button" id="stopSpeech">
+                        ■
+                    </button>
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <section class="history-section">
+            <div class="history-heading">
+                <div>
+                    <span class="section-eyebrow">YOUR RECENT WORK</span>
+                    <h3>Translation history</h3>
+                </div>
+
+
+                <button id="clearHistory" class="clear-history">Clear history</button>
+            </div>
+
+
+            <div id="historyList" class="history-list">
+                <div class="empty-history">
+                    <span>◷</span>
+                    <p>Your translations will appear here.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon purple">文</div>
+                <h4>Many languages</h4>
+                <p>Communicate across different languages.</p>
+            </div>
+
+
+            <div class="feature-card">
+                <div class="feature-icon blue">🎙</div>
+                <h4>Voice recognition</h4>
+                <p>Speak naturally and turn your words into text.</p>
+            </div>
+
+
+            <div class="feature-card">
+                <div class="feature-icon pink">♫</div>
+                <h4>Natural speech</h4>
+                <p>Listen to translations using available voices.</p>
+            </div>
+        </section>
+
+
+    </main>
+
+
+    <footer>
+        <div class="footer-brand">WORLDVOICE <span>✦</span></div>
+        <p>Connecting people, one language at a time.</p>
+        <span class="footer-note">Powered by web technology and translation services</span>
+    </footer>
+
+
+    <div class="toast" id="toast"></div>
+
+
+    <script>
+        const sourceLanguage = document.getElementById("sourceLanguage");
+const targetLanguage = document.getElementById("targetLanguage");
+const sourceText = document.getElementById("sourceText");
+const translatedText = document.getElementById("translatedText");
+const translateButton = document.getElementById("translateButton");
+const characterCount = document.getElementById("characterCount");
+const swapLanguages = document.getElementById("swapLanguages");
+const startListening = document.getElementById("startListening");
+const microphoneStatus = document.getElementById("microphoneStatus");
+const listeningIndicator = document.getElementById("listeningIndicator");
+const voiceSelect = document.getElementById("voiceSelect");
+const speechSpeed = document.getElementById("speechSpeed");
+const playTranslation = document.getElementById("playTranslation");
+const pauseSpeech = document.getElementById("pauseSpeech");
+const stopSpeech = document.getElementById("stopSpeech");
+const copyTranslation = document.getElementById("copyTranslation");
+const downloadTranslation = document.getElementById("downloadTranslation");
+const clearText = document.getElementById("clearText");
+const historyList = document.getElementById("historyList");
+const clearHistory = document.getElementById("clearHistory");
+const translationStatus = document.getElementById("translationStatus");
+const toast = document.getElementById("toast");
+
+
+let currentTranslation = "";
+let translationHistory = [];
+let recognition = null;
+let isListening = false;
+let toastTimer;
+
+
+function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
+
+
+    clearTimeout(toastTimer);
+
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2800);
+}
+
+
+function getSelectedLanguage(selectElement) {
+    const option = selectElement.options[selectElement.selectedIndex];
+
+
+    return {
+        code: option.value,
+        name: option.textContent,
+        speech: option.dataset.speech
+    };
+}
+
+
+function updateCharacterCount() {
+    characterCount.textContent = `${sourceText.value.length} / 5000`;
+}
+
+
+sourceText.addEventListener("input", updateCharacterCount);
+
+
+function loadVoices() {
+    const voices = window.speechSynthesis.getVoices();
+    const previousVoice = voiceSelect.value;
+
+
+    voiceSelect.innerHTML = '<option value="">Default device voice</option>';
+
+
+    const language = getSelectedLanguage(targetLanguage);
+
+
+    const matchingVoices = voices.filter(voice => {
+        return voice.lang.toLowerCase().startsWith(language.code.toLowerCase());
+    });
+
+
+    matchingVoices.forEach((voice, index) => {
+        const option = document.createElement("option");
+
+
+        option.value = voice.voiceURI;
+        option.textContent = `${voice.name} (${voice.lang})`;
+
+
+        voiceSelect.appendChild(option);
+    });
+
+
+    const voiceStillExists = [...voiceSelect.options].some(option => {
+        return option.value === previousVoice;
+    });
+
+
+    if (voiceStillExists) {
+        voiceSelect.value = previousVoice;
+    }
+}
+
+
+if ("speechSynthesis" in window) {
+    loadVoices();
+    window.speechSynthesis.addEventListener("voiceschanged", loadVoices);
+}
+
+
+targetLanguage.addEventListener("change", () => {
+    loadVoices();
+});
+
+
+async function translateText() {
+    const originalText = sourceText.value.trim();
+
+
+    if (!originalText) {
+        showToast("Please enter some text to translate.");
+        sourceText.focus();
+        return;
+    }
+
+
+    if (sourceLanguage.value === targetLanguage.value) {
+        showToast("Choose two different languages.");
+        return;
+    }
+
+
+    if (originalText.length > 5000) {
+        showToast("Please keep your text below 5000 characters.");
+        return;
+    }
+
+
+    const from = sourceLanguage.value;
+    const to = targetLanguage.value;
+
+
+    translateButton.disabled = true;
+    translateButton.innerHTML = "<span>✦</span><span>Translating...</span>";
+
+
+    translatedText.textContent = "Your translation is being prepared...";
+    translationStatus.textContent = "Connecting to translation service";
+
+
+    try {
+        const parameters = new URLSearchParams({
+            q: originalText,
+            langpair: `${from}|${to}`
+        });
+
+
+        const response = await fetch(
+            `https://api.mymemory.translated.net/get?${parameters.toString()}`
+        );
+
+
+        if (!response.ok) {
+            throw new Error("The translation service is unavailable.");
+        }
+
+
+        const data = await response.json();
+
+
+        if (data.responseStatus !== 200) {
+            throw new Error(
+                data.responseDetails || "Translation could not be completed."
+            );
+        }
+
+
+        if (!data.responseData || !data.responseData.translatedText) {
+            throw new Error("No translation was returned.");
+        }
+
+
+        currentTranslation = data.responseData.translatedText;
+
+
+        translatedText.textContent = currentTranslation;
+
+
+        translationStatus.textContent = "Translation completed";
+
+
+        saveToHistory(
+            originalText,
+            currentTranslation,
+            getSelectedLanguage(sourceLanguage).name,
+            getSelectedLanguage(targetLanguage).name
+        );
+
+
+        showToast("Your translation is ready!");
+
+
+    } catch (error) {
+        translatedText.textContent = "Sorry, we could not complete the translation.";
+        translationStatus.textContent = "Translation failed";
+
+
+        showToast(error.message || "Check your internet connection and try again.");
+
+
+    } finally {
+        translateButton.disabled = false;
+        translateButton.innerHTML = '<span>✦</span><span>Translate Now</span><span class="button-arrow">→</span>';
+    }
+}
+
+
+translateButton.addEventListener("click", translateText);
+
+
+swapLanguages.addEventListener("click", () => {
+    const oldSource = sourceLanguage.value;
+    const oldTarget = targetLanguage.value;
+
+
+    sourceLanguage.value = oldTarget;
+    targetLanguage.value = oldSource;
+
+
+    const oldText = sourceText.value;
+    sourceText.value = currentTranslation || "";
+
+
+    currentTranslation = oldText;
+    translatedText.textContent = oldText || "Your translation will appear here...";
+
+
+    if (!oldText) {
+        currentTranslation = "";
+    }
+
+
+    translationStatus.textContent = "Languages swapped";
+
+
+    updateCharacterCount();
+    loadVoices();
+
+
+    showToast("Languages swapped successfully.");
+});
+
+
+clearText.addEventListener("click", () => {
+    sourceText.value = "";
+    currentTranslation = "";
+
+
+    translatedText.innerHTML = '<span class="placeholder-text">Your translation will appear here...</span>';
+
+
+    translationStatus.textContent = "Waiting for translation";
+    microphoneStatus.textContent = "Ready to listen";
+
+
+    updateCharacterCount();
+
+
+    window.speechSynthesis.cancel();
+
+
+    showToast("Text cleared.");
+});
+
+
+async function copyText(text) {
+    if (!text) {
+        showToast("There is no translation to copy.");
+        return;
+    }
+
+
+    try {
+        await navigator.clipboard.writeText(text);
+        showToast("Copied to clipboard!");
+    } catch (error) {
+        const temporaryInput = document.createElement("textarea");
+
+
+        temporaryInput.value = text;
+        document.body.appendChild(temporaryInput);
+
+
+        temporaryInput.select();
+        document.execCommand("copy");
+
+
+        temporaryInput.remove();
+
+
+        showToast("Copied to clipboard!");
+    }
+}
+
+
+copyTranslation.addEventListener("click", () => {
+    copyText(currentTranslation);
+});
+
+
+downloadTranslation.addEventListener("click", () => {
+    if (!currentTranslation) {
+        showToast("Translate some text before downloading.");
+        return;
+    }
+
+
+    const blob = new Blob(
+        [currentTranslation],
+        { type: "text/plain;charset=utf-8" }
+    );
+
+
+    const downloadURL = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+
+    link.href = downloadURL;
+    link.download = "WorldVoice-Translation.txt";
+
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+
+    URL.revokeObjectURL(downloadURL);
+
+
+    showToast("Translation downloaded!");
+});
+
+
+function speakTranslation() {
+    if (!currentTranslation) {
+        showToast("Translate some text before listening.");
+        return;
+    }
+
+
+    if (!("speechSynthesis" in window)) {
+        showToast("Speech is not supported in this browser.");
+        return;
+    }
+
+
+    window.speechSynthesis.cancel();
+
+
+    const speech = new SpeechSynthesisUtterance(currentTranslation);
+    const language = getSelectedLanguage(targetLanguage);
+
+
+    speech.lang = language.speech || language.code;
+    speech.rate = Number(speechSpeed.value);
+    speech.pitch = 1;
+    speech.volume = 1;
+
+
+    const voices = window.speechSynthesis.getVoices();
+    const selectedVoice = voices.find(voice => {
+        return voice.voiceURI === voiceSelect.value;
+    });
+
+
+    if (selectedVoice) {
+        speech.voice = selectedVoice;
+    } else {
+        const matchingVoice = voices.find(voice => {
+            return voice.lang.toLowerCase().startsWith(language.code.toLowerCase());
+        });
+
+
+        if (matchingVoice) {
+            speech.voice = matchingVoice;
+        }
+    }
+
+
+    speech.onstart = () => {
+        playTranslation.innerHTML = "<span>♫</span> Speaking...";
+    };
+
+
+    speech.onend = () => {
+        playTranslation.innerHTML = "<span>▶</span> Listen";
+    };
+
+
+    speech.onerror = () => {
+        playTranslation.innerHTML = "<span>▶</span> Listen";
+        showToast("The selected voice could not read this translation.");
+    };
+
+
+    window.speechSynthesis.speak(speech);
+}
+
+
+playTranslation.addEventListener("click", speakTranslation);
+
+
+pauseSpeech.addEventListener("click", () => {
+    if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+        window.speechSynthesis.pause();
+        showToast("Speech paused.");
+    } else if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        showToast("Speech resumed.");
+    } else {
+        showToast("There is no speech playing.");
+    }
+});
+
+
+stopSpeech.addEventListener("click", () => {
+    window.speechSynthesis.cancel();
+    playTranslation.innerHTML = "<span>▶</span> Listen";
+    showToast("Speech stopped.");
+});
+
+
+function setupSpeechRecognition() {
+    const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+
+    if (!SpeechRecognition) {
+        startListening.disabled = true;
+        microphoneStatus.textContent = "Voice input unavailable";
+        showToast("Use Chrome or Edge for microphone recognition.");
+        return;
+    }
+
+
+    recognition = new SpeechRecognition();
+
+
+    recognition.continuous = false;
+    recognition.interimResults = true;
+    recognition.maxAlternatives = 1;
+
+
+    recognition.onstart = () => {
+        isListening = true;
+
+
+        startListening.classList.add("recording");
+        startListening.innerHTML = "<span>🔴</span><span>Listening</span>";
+
+
+        listeningIndicator.classList.add("active");
+        microphoneStatus.textContent = "Speak now...";
+    };
+
+
+    recognition.onresult = event => {
+        let finalTranscript = "";
+        let interimTranscript = "";
+
+
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+            const transcript = event.results[i][0].transcript;
+
+
+            if (event.results[i].isFinal) {
+                finalTranscript += transcript;
+            } else {
+                interimTranscript += transcript;
+            }
+        }
+
+
+        if (finalTranscript) {
+            const existingText = sourceText.value.trim();
+
+
+            sourceText.value = existingText
+                ? existingText + " " + finalTranscript
+                : finalTranscript;
+
+
+            updateCharacterCount();
+        }
+
+
+        microphoneStatus.textContent = interimTranscript
+            ? interimTranscript
+            : "Processing speech...";
+    };
+
+
+    recognition.onerror = event => {
+        const messages = {
+            "not-allowed": "Please allow microphone access.",
+            "no-speech": "No speech was detected. Try again.",
+            "network": "Voice recognition needs a working connection.",
+            "audio-capture": "No microphone was detected."
+        };
+
+
+        showToast(messages[event.error] || "Voice recognition encountered an error.");
+    };
+
+
+    recognition.onend = () => {
+        isListening = false;
+
+
+        startListening.classList.remove("recording");
+        startListening.innerHTML = "<span>🎙</span><span>Speak</span>";
+
+
+        listeningIndicator.classList.remove("active");
+        microphoneStatus.textContent = "Ready to listen";
+    };
+}
+
+
+setupSpeechRecognition();
+
+
+startListening.addEventListener("click", () => {
+    if (!recognition) {
+        showToast("Voice recognition is unavailable in this browser.");
+        return;
+    }
+
+
+    if (isListening) {
+        recognition.stop();
+        return;
+    }
+
+
+    recognition.lang = getSelectedLanguage(sourceLanguage).speech;
+
+
+    try {
+        recognition.start();
+    } catch (error) {
+        showToast("Please wait a moment and try again.");
+    }
+});
+
+
+sourceLanguage.addEventListener("change", () => {
+    if (isListening && recognition) {
+        recognition.stop();
+    }
+});
+
+
+function saveToHistory(original, translated, from, to) {
+    const item = {
+        original,
+        translated,
+        from,
+        to,
+        date: new Date().toLocaleString()
+    };
+
+
+    translationHistory.unshift(item);
+
+
+    translationHistory = translationHistory.slice(0, 10);
+
+
+    localStorage.setItem(
+        "worldVoiceHistory",
+        JSON.stringify(translationHistory)
+    );
+
+
+    displayHistory();
+}
+
+
+function displayHistory() {
+    if (translationHistory.length === 0) {
+        historyList.innerHTML = `
+            <div class="empty-history">
+                <span>◷</span>
+                <p>Your translations will appear here.</p>
+            </div>
+        `;
+
+
+        return;
+    }
+
+
+    historyList.innerHTML = "";
+
+
+    translationHistory.forEach((item, index) => {
+        const historyItem = document.createElement("div");
+        historyItem.className = "history-item";
+
+
+        const originalColumn = document.createElement("div");
+        const originalLabel = document.createElement("small");
+        const originalParagraph = document.createElement("p");
+
+
+        originalLabel.textContent = `${item.from} → ${item.to}`;
+        originalParagraph.textContent = item.original;
+
+
+        originalColumn.append(originalLabel, originalParagraph);
+
+
+        const translatedColumn = document.createElement("div");
+        const translatedLabel = document.createElement("small");
+        const translatedParagraph = document.createElement("p");
+
+
+        translatedLabel.textContent = "TRANSLATED TEXT";
+        translatedParagraph.textContent = item.translated;
+
+
+        translatedColumn.append(translatedLabel, translatedParagraph);
+
+
+        const restoreButton = document.createElement("button");
+        restoreButton.textContent = "Use again";
+
+
+        restoreButton.addEventListener("click", () => {
+            sourceText.value = item.original;
+            currentTranslation = item.translated;
+
+
+            sourceLanguage.value = getLanguageCode(item.from, sourceLanguage);
+            targetLanguage.value = getLanguageCode(item.to, targetLanguage);
+
+
+            translatedText.textContent = item.translated;
+
+
+            updateCharacterCount();
+            loadVoices();
+
+
+            showToast("Translation restored.");
+        });
+
+
+        historyItem.append(
+            originalColumn,
+            translatedColumn,
+            restoreButton
+        );
+
+
+        historyList.appendChild(historyItem);
+    });
+}
+
+
+function getLanguageCode(languageName, selectElement) {
+    const option = [...selectElement.options].find(option => {
+        return option.textContent === languageName;
+    });
+
+
+    return option ? option.value : selectElement.value;
+}
+
+
+function loadHistory() {
+    try {
+        const savedHistory = localStorage.getItem("worldVoiceHistory");
+
+
+        if (savedHistory) {
+            translationHistory = JSON.parse(savedHistory);
+        }
+    } catch (error) {
+        translationHistory = [];
+    }
+
+
+    displayHistory();
+}
+
+
+clearHistory.addEventListener("click", () => {
+    translationHistory = [];
+
+
+    localStorage.removeItem("worldVoiceHistory");
+
+
+    displayHistory();
+
+
+    showToast("Translation history cleared.");
+});
+
+
+loadHistory();
+updateCharacterCount();
+    </script>
+</body>
+</html>
+
